@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DROPDOWN TEST</title>
+    <link rel="stylesheet" href="css/dropdown-fix.css">
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            padding: 50px;
+        }
+
+        .toolbar-btn {
+            background: #334155;
+            border: 2px solid #475569;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        h1 {
+            color: #667eea;
+        }
+
+        .status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔍 DROPDOWN VISIBILITY TEST</h1>
+
+    <div class="status">
+        <h3>Status: <span id="status">Loading...</span></h3>
+        <div id="logs" style="font-family: monospace; font-size: 12px; margin-top: 10px;"></div>
+    </div>
+
+    <h3>Click this button:</h3>
+    <div class="dropdown-wrapper">
+        <button class="toolbar-btn" id="shapesBtn">
+            🔷 SHAPES BUTTON
+        </button>
+        <div class="dropdown-menu" id="shapesMenu">
+            <button class="dropdown-item" data-shape="rectangle">
+                <span>⬜ Rectangle</span>
+            </button>
+            <button class="dropdown-item" data-shape="circle">
+                <span>⭕ Circle</span>
+            </button>
+            <button class="dropdown-item" data-shape="triangle">
+                <span>🔺 Triangle</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const status = document.getElementById('status');
+        const logs = document.getElementById('logs');
+
+        function log(msg) {
+            logs.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+
+        const shapesBtn = document.getElementById('shapesBtn');
+        const shapesMenu = document.getElementById('shapesMenu');
+
+        if (!shapesBtn || !shapesMenu) {
+            status.textContent = '❌ ELEMENTS NOT FOUND';
+            log('ERROR: Cannot find elements');
+        } else {
+            status.textContent = '✅ ELEMENTS FOUND';
+            log('✓ Found shapesBtn and shapesMenu');
+
+            // Check CSS
+            const menuStyle = window.getComputedStyle(shapesMenu);
+            log(`Menu display: ${menuStyle.display}`);
+            log(`Menu position: ${menuStyle.position}`);
+            log(`Menu z-index: ${menuStyle.zIndex}`);
+
+            // Add click handler
+            shapesBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const hadShow = shapesMenu.classList.contains('show');
+                shapesMenu.classList.toggle('show');
+                const hasShow = shapesMenu.classList.contains('show');
+
+                log(`Button clicked! Show class: ${hasShow}`);
+
+                // Check if visible after toggle
+                const newStyle = window.getComputedStyle(shapesMenu);
+                log(`After toggle - display: ${newStyle.display}`);
+
+                status.textContent = hasShow ? '✅ DROPDOWN OPEN' : '⚪ DROPDOWN CLOSED';
+            });
+
+            // Shape click
+            shapesMenu.querySelectorAll('.dropdown-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const shape = item.dataset.shape;
+                    log(`Shape selected: ${shape}`);
+                    shapesMenu.classList.remove('show');
+                    status.textContent = `✅ SELECTED: ${shape}`;
+                });
+            });
+
+            // Close on outside click
+            document.addEventListener('click', (e) => {
+                if (!shapesBtn.contains(e.target) && !shapesMenu.contains(e.target)) {
+                    if (shapesMenu.classList.contains('show')) {
+                        shapesMenu.classList.remove('show');
+                        status.textContent = '⚪ DROPDOWN CLOSED';
+                        log('Dropdown closed (outside click)');
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

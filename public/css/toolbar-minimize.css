@@ -1,0 +1,70 @@
+/* Minimized toolbar styles - append to professional-toolbar.css */
+
+.professional-toolbar.minimized {
+    top: 0 !important;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 0 0 14px 14px;
+    animation: slideToTop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.professional-toolbar.minimized .toolbar-group:not(:first-child):not(.collaboration) {
+    display: none;
+}
+
+.professional-toolbar.minimized .toolbar-separator:not(:first-of-type) {
+    display: none;
+}
+
+.professional-toolbar.minimized .minimize-btn svg {
+    transform: rotate(180deg);
+}
+
+@keyframes slideToTop {
+    from {
+        top: 70px;
+    }
+
+    to {
+        top: 0;
+    }
+}
+
+/* Minimize button */
+.minimize-btn {
+    flex-shrink: 0;
+}
+
+.minimize-btn svg {
+    transition: transform 0.3s ease;
+}
+
+/* Page indicator */
+.page-indicator {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+}
+
+.page-indicator #currentPage {
+    color: #667eea;
+    font-weight: 700;
+}
+
+/* Button variants for pages */
+.toolbar-btn-success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22C55E;
+}
+
+.toolbar-btn-success:hover {
+    background: rgba(34, 197, 94, 0.25);
+    color: #4ADE80;
+    transform: translateY(-1px);
+}

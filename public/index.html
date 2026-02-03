@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Real-time collaborative whiteboard for remote brainstorming, teaching, and team discussions">
+  <meta name="keywords" content="whiteboard, collaborative, real-time, drawing, canvas">
+  <title>Collaborative Whiteboard - Real-Time Drawing</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/professional-toolbar.css">
+  <link rel="stylesheet" href="css/toolbar-minimize.css">
+  <link rel="stylesheet" href="css/text-input.css">
+  <link rel="stylesheet" href="css/dropdown-fix.css">
+</head>
+
+<body>
+
+  <!-- Room Join Screen -->
+  <div id="joinScreen" class="join-screen">
+    <div class="join-container">
+      <div class="join-header">
+        <h1 class="app-title">🎨 Collaborative Whiteboard</h1>
+        <p class="app-subtitle">Real-time drawing and collaboration</p>
+      </div>
+
+      <div class="join-form">
+        <label for="usernameInput" class="form-label">Your Name</label>
+        <input type="text" id="usernameInput" class="room-input" placeholder="e.g., John Doe" autocomplete="name">
+
+        <label for="roomInput" class="form-label">Enter Room ID</label>
+        <input type="text" id="roomInput" class="room-input" placeholder="e.g., my-room-123" autocomplete="off">
+
+        <label for="passwordInput" class="form-label">Room Password (Optional)</label>
+        <input type="password" id="passwordInput" class="room-input" placeholder="Leave empty for public room"
+          autocomplete="off">
+
+        <button id="joinButton" class="join-button">
+          <span>Join Room</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10h12m0 0l-4-4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="join-info">
+        <p>💡 Share the same room ID with others to collaborate in real-time</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Whiteboard Interface -->
+  <div id="whiteboardScreen" class="whiteboard-screen hidden">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h2 class="header-title">🎨 Collaborative Whiteboard</h2>
+        <div class="room-badge">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span id="roomDisplay">Room: -</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="users-indicator">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path
+              d="M13 14a4 4 0 10-8 0m8 0a4 4 0 118 0m-8 0H5m8 0h2M9 6a3 3 0 11-6 0 3 3 0 016 0zm8 0a3 3 0 11-6 0 3 3 0 016 0z"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="userCount" class="user-count">1 user</span>
+        </div>
+
+        <div class="header-actions">
+          <button id="logoutBtn" class="header-btn logout-btn" title="Leave Room">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M9 3H4a1 1 0 00-1 1v12a1 1 0 001 1h5M15 10l4-4m0 0l-4-4m4 4H9" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Leave Room
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas Container -->
+    <div class="canvas-container">
+      <canvas id="whiteboard"></canvas>
+      <div id="cursorsContainer" class="cursors-container"></div>
+      <div id="textInputOverlay" class="text-input-overlay hidden">
+        <input type="text" id="canvasTextInput" placeholder="Type something...">
+      </div>
+    </div>
+
+    <!-- Professional Toolbar -->
+    <div class="professional-toolbar" id="toolbar">
+
+      <!-- Minimize Toggle -->
+      <button class="toolbar-btn minimize-btn" id="minimizeBtn" title="Minimize Toolbar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- 1. Drawing Tools (Primary) -->
+      <div class="toolbar-group">
+        <button class="toolbar-btn active" data-tool="pen" title="Pen">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 19l7-7 3 3-7 7-3-3z" stroke="currentColor" stroke-width="2" />
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="highlighter" title="Highlighter">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 11l3 3L22 4l-3-3L9 11z" stroke="currentColor" stroke-width="2" />
+            <path d="M9 11L5 15l-3 3v3h3l3-3 4-4" fill="currentColor" opacity="0.3" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="spray" title="Spray Paint">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 3a8 8 0 0 1 8 7.2c0 7.3-8 11.8-8 11.8z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="bucket" title="Fill Bucket">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2v5" />
+            <path d="M14 2v5" />
+            <path d="M8 8h8a2 2 0 0 1 2 2v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4v-9a2 2 0 0 1 2-2z" />
+            <path d="m18 13-6.5-6.5" />
+            <path d="m2 13 6.5-6.5" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="line" title="Line">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19l14-14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Shapes Dropdown -->
+        <div class="dropdown-wrapper">
+          <button class="toolbar-btn" id="shapesBtn" title="Shapes">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="10" width="12" height="12" stroke="currentColor" stroke-width="2" rx="2" />
+              <circle cx="16" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <svg class="dropdown-caret" width="8" height="8" viewBox="0 0 8 8">
+              <path d="M1 3l3 3 3-3" fill="currentColor" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="shapesMenu">
+            <button class="dropdown-item" data-shape="rectangle">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Rectangle</span>
+            </button>
+            <button class="dropdown-item" data-shape="circle">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <span>Circle</span>
+            </button>
+            <button class="dropdown-item" data-shape="triangle">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <path d="M12 4L20 20H4L12 4z" stroke="currentColor" stroke-width="2" fill="none" />
+              </svg>
+              <span>Triangle</span>
+            </button>
+            <button class="dropdown-item" data-shape="star">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <path d="M12 2l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 9l6-1z" stroke="currentColor" stroke-width="2"
+                  fill="none" />
+              </svg>
+              <span>Star</span>
+            </button>
+            <button class="dropdown-item" data-shape="arrow">
+              <svg width="20" height="20" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span>Arrow</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- 2. Text & Objects -->
+      <div class="toolbar-group">
+        <button class="toolbar-btn" data-tool="text" title="Text">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7V4h16v3M9 20h6M12 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="image" title="Upload Image">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" />
+            <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="note" title="Sticky Note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4h16v12l-4 4H4V4z" stroke="currentColor" stroke-width="2" />
+            <path d="M16 20v-4h4" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- 3. Edit Tools -->
+      <div class="toolbar-group">
+        <button class="toolbar-btn" data-tool="select" title="Select">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="pan" title="Pan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 11V6a2 2 0 114 0v5M9 11a2 2 0 10-4 0v5a6 6 0 0012 0v-6a2 2 0 10-4 0" stroke="currentColor"
+              stroke-width="2" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" data-tool="eraser" title="Eraser">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M20 20H7L3 16 13 6l7 7-3 3" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- 4. Style Controls (Dynamic) -->
+      <div class="toolbar-group style-controls" id="styleControls">
+        <!-- Color Picker -->
+        <div class="color-grid">
+          <button class="color-swatch active" data-color="#000000" style="background: #000000" title="Black"></button>
+          <button class="color-swatch" data-color="#EF4444" style="background: #EF4444" title="Red"></button>
+          <button class="color-swatch" data-color="#F97316" style="background: #F97316" title="Orange"></button>
+          <button class="color-swatch" data-color="#EAB308" style="background: #EAB308" title="Yellow"></button>
+          <button class="color-swatch" data-color="#22C55E" style="background: #22C55E" title="Green"></button>
+          <button class="color-swatch" data-color="#3B82F6" style="background: #3B82F6" title="Blue"></button>
+          <button class="color-swatch" data-color="#A855F7" style="background: #A855F7" title="Purple"></button>
+        </div>
+
+        <!-- Stroke Size -->
+        <div class="size-control">
+          <input type="range" id="strokeSize" min="1" max="50" value="3" class="size-slider">
+          <span class="size-label" id="sizeValue">3px</span>
+        </div>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- Page Controls -->
+      <div class="toolbar-group">
+        <button class="toolbar-btn" id="prevPageBtn" title="Previous Page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <div class="page-indicator">
+          <span id="currentPage">1</span>/<span id="totalPages">1</span>
+        </div>
+
+        <button class="toolbar-btn" id="nextPageBtn" title="Next Page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn toolbar-btn-success" id="addPageBtn" title="Add Page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn toolbar-btn-danger" id="deletePageBtn" title="Delete Page">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6h18M8 6V4h8v2m3 0v10a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" stroke="currentColor"
+              stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="toolbar-separator"></div>
+
+      <!-- 5. Actions -->
+      <div class="toolbar-group">
+        <button class="toolbar-btn" id="undoBtn" title="Undo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 10h12a4 4 0 010 8H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M6 7l-3 3 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn" id="redoBtn" title="Redo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M21 10H9a4 4 0 000 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M18 7l3 3-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button class="toolbar-btn toolbar-btn-danger" id="clearBtn" title="Clear Board">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0v10a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"
+              stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Spacer to push collaboration to right -->
+      <div class="toolbar-spacer"></div>
+
+      <!-- 6. Collaboration (Right Side) -->
+      <div class="toolbar-group collaboration">
+        <div class="users-avatars" id="usersAvatars">
+          <div class="user-count" id="userCount">1</div>
+        </div>
+
+        <button class="toolbar-btn toolbar-btn-primary" id="shareBtn" title="Share">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2" />
+            <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+            <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2" />
+            <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke="currentColor" stroke-width="2" />
+          </svg>
+          <span class="btn-label">Share</span>
+        </button>
+
+        <div class="room-badge" id="roomBadge">
+          <span class="badge-label">Room:</span>
+          <span class="badge-value" id="roomIdDisplay">-</span>
+        </div>
+
+        <button class="toolbar-btn toolbar-btn-ghost" id="leaveRoomBtn" title="Leave Room">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notificationContainer" class="notification-container"></div>
+
+  <!-- Socket.IO Client Library -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="js/notifications.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/canvas-extended.js"></script>
+  <script src="js/socket-handler.js"></script>
+  <script src="js/page-manager.js"></script>
+  <script src="js/professional-toolbar.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>

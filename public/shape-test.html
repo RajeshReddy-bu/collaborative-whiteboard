@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shape Dropdown Test</title>
+    <link rel="stylesheet" href="css/professional-toolbar.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            background: #0f172a;
+            font-family: sans-serif;
+        }
+
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+        }
+
+        .info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            margin: 20px 0;
+        }
+
+        pre {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-container">
+        <h1>🔍 Shape Dropdown Diagnostic Test</h1>
+
+        <div class="info">
+            <h3>Test Status:</h3>
+            <p id="status">Running tests...</p>
+            <pre id="log"></pre>
+        </div>
+
+        <div class="info">
+            <h3>Actual Dropdown:</h3>
+            <div style="padding: 20px;">
+                <div class="dropdown-wrapper">
+                    <button class="toolbar-btn" id="shapesBtn" title="Shapes">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <rect x="2" y="10" width="12" height="12" stroke="currentColor" stroke-width="2" rx="2" />
+                            <circle cx="16" cy="8" r="6" stroke="currentColor" stroke-width="2" />
+                        </svg>
+                        <svg class="dropdown-caret" width="8" height="8" viewBox="0 0 8 8">
+                            <path d="M1 3l3 3 3-3" fill="currentColor" />
+                        </svg>
+                    </button>
+                    <div class="dropdown-menu" id="shapesMenu">
+                        <button class="dropdown-item" data-shape="rectangle">
+                            <svg width="20" height="20" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            <span>Rectangle</span>
+                        </button>
+                        <button class="dropdown-item" data-shape="circle">
+                            <svg width="20" height="20" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            <span>Circle</span>
+                        </button>
+                        <button class="dropdown-item" data-shape="triangle">
+                            <svg width="20" height="20" viewBox="0 0 24 24">
+                                <path d="M12 4L20 20H4L12 4z" stroke="currentColor" stroke-width="2" fill="none" />
+                            </svg>
+                            <span>Triangle</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const log = document.getElementById('log');
+        const status = document.getElementById('status');
+
+        function addLog(msg) {
+            log.textContent += msg + '\n';
+            console.log(msg);
+        }
+
+        // Test 1: Check if CSS loaded
+        const menu = document.getElementById('shapesMenu');
+        const computedStyle = window.getComputedStyle(menu);
+        addLog('✓ CSS loaded');
+        addLog(`  - Display: ${computedStyle.display}`);
+        addLog(`  - Position: ${computedStyle.position}`);
+        addLog(`  - Z-index: ${computedStyle.zIndex}`);
+
+        // Test 2: Wire up the dropdown
+        const shapesBtn = document.getElementById('shapesBtn');
+        const shapesMenu = document.getElementById('shapesMenu');
+
+        shapesBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            shapesMenu.classList.toggle('show');
+            addLog('✓ Shapes button clicked');
+            addLog(`  - Menu has 'show' class: ${shapesMenu.classList.contains('show')}`);
+        });
+
+        // Test 3: Handle shape selection
+        const shapeItems = shapesMenu.querySelectorAll('.dropdown-item');
+        shapeItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const shape = item.dataset.shape;
+                addLog(`✓ Shape selected: ${shape}`);
+                shapesMenu.classList.remove('show');
+            });
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!shapesBtn.contains(e.target) && !shapesMenu.contains(e.target)) {
+                if (shapesMenu.classList.contains('show')) {
+                    shapesMenu.classList.remove('show');
+                    addLog('✓ Dropdown closed (outside click)');
+                }
+            }
+        });
+
+        addLog('✓ Event listeners attached');
+        status.textContent = 'Ready! Click the shapes button above to test.';
+    </script>
+</body>
+
+</html>

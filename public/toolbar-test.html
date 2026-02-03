@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Toolbar Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+
+        .toolbar {
+            background: #2d3748;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .toolbar button {
+            margin: 5px;
+            padding: 10px 15px;
+            background: #4a5568;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .toolbar button.active {
+            background: #4299e1;
+        }
+
+        .info {
+            background: #f7fafc;
+            padding: 15px;
+            border: 1px solid #cbd5e0;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Toolbar Functionality Test</h1>
+
+    <div class="info">
+        <h3>Test Status:</h3>
+        <p id="status">Initializing...</p>
+    </div>
+
+    <div class="toolbar">
+        <button class="toolbar-btn active" data-tool="pen">Pen</button>
+        <button class="toolbar-btn" data-tool="shapes">Shapes</button>
+        <button class="toolbar-btn" data-tool="text">Text</button>
+        <button class="toolbar-btn" data-tool="eraser">Eraser</button>
+    </div>
+
+    <div class="info">
+        <h3>Click Test Results:</h3>
+        <ul id="results"></ul>
+    </div>
+
+    <script>
+        const status = document.getElementById('status');
+        const results = document.getElementById('results');
+
+        // Test 1: Check if buttons exist
+        const buttons = document.querySelectorAll('.toolbar-btn[data-tool]');
+        addResult(`✓ Found ${buttons.length} toolbar buttons`);
+
+        // Test 2: Add click listeners
+        let clickCount = 0;
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                clickCount++;
+                const tool = btn.dataset.tool;
+
+                // Remove active from all
+                buttons.forEach(b => b.classList.remove('active'));
+
+                // Add active to clicked
+                btn.classList.add('active');
+
+                addResult(`✓ Button clicked: ${tool} (Total clicks: ${clickCount})`);
+            });
+        });
+
+        addResult(`✓ Event listeners attached`);
+        status.textContent = 'Ready! Click buttons to test.';
+
+        function addResult(text) {
+            const li = document.createElement('li');
+            li.textContent = text;
+            results.appendChild(li);
+        }
+    </script>
+</body>
+
+</html>

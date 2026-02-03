@@ -1,0 +1,14 @@
+/* Draggable Image Styles */
+.draggable-image {
+    transition: box-shadow 0.2s ease;
+}
+
+.draggable-image:hover {
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4) !important;
+    border-color: #818cf8 !important;
+}
+
+.draggable-image button:hover {
+    background: #dc2626 !important;
+    transform: scale(1.1);
+}

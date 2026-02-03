@@ -1,0 +1,99 @@
+/* Professional Shapes Dropdown Styling - Horizontal Icon Layout */
+
+.dropdown-wrapper {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+.dropdown-menu {
+    /* Positioning */
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    margin-top: 8px !important;
+
+    /* Visibility */
+    display: none !important;
+    z-index: 9999999 !important;
+
+    /* Layout - Horizontal */
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+
+    /* Size - Compact for icons only */
+    width: auto !important;
+    padding: 8px !important;
+
+    /* Professional Appearance - Glassmorphism */
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(102, 126, 234, 0.3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+.dropdown-menu.show {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.dropdown-item {
+    /* Layout - Icon only, no text */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px !important;
+    margin-bottom: 0 !important;
+
+    /* Size - Square for icon */
+    width: 40px !important;
+    height: 40px !important;
+    flex-shrink: 0 !important;
+
+    /* Appearance */
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+
+    /* Behavior */
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(102, 126, 234, 0.15) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    transform: scale(1.1) !important;
+}
+
+.dropdown-item:active {
+    transform: scale(1.0) !important;
+}
+
+.dropdown-item svg {
+    width: 22px !important;
+    height: 22px !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+
+/* Hide text labels - show only icons */
+.dropdown-item span {
+    display: none !important;
+}
+
+/* Dropdown caret animation */
+.dropdown-caret {
+    width: 8px !important;
+    height: 8px !important;
+    margin-left: 4px !important;
+    opacity: 0.6 !important;
+    transition: transform 0.2s ease !important;
+}
+
+.dropdown-wrapper:hover .dropdown-caret {
+    opacity: 1 !important;
+}

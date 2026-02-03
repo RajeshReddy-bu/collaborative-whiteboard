@@ -1,0 +1,32 @@
+/* Professional Text Input Overlay */
+.text-input-overlay {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.text-input-overlay input {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    color: white;
+    padding: 8px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    outline: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+    width: auto;
+    min-width: 250px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.text-input-overlay input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.text-input-overlay.hidden {
+    display: none;
+}
