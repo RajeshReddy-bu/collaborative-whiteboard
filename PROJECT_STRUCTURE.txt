@@ -1,0 +1,102 @@
+================================================================================
+COLLABORATIVE WHITEBOARD - PROJECT STRUCTURE & CONNECTIONS
+================================================================================
+
+This project is a real-time, multi-user whiteboard application. It allows 
+users to join rooms, draw, add shapes, upload images, and collaborate in 
+real-time.
+
+--------------------------------------------------------------------------------
+1. TECH STACK OVERVIEW
+--------------------------------------------------------------------------------
+- Backend: Node.js with Express (Web Server)
+- Real-time: Socket.IO (WebSockets for live sync)
+- Frontend: HTML5 Canvas, CSS3, Vanilla JavaScript (no frameworks)
+- Storage: In-memory room management (temporary) & LocalStorage (persistence)
+
+--------------------------------------------------------------------------------
+2. PROJECT LAYOUT
+--------------------------------------------------------------------------------
+/
+├── server.js               # The "Heart": Node.js backend server
+├── package.json            # Project dependencies and start scripts
+└── public/                 # The "Body": All frontend assets
+    ├── index.html          # The "Face": Entry point and UI structure
+    ├── css/                # Styles for layout, tools, and themes
+    └── js/                 # The "Brain": Client-side logic
+        ├── canvas.js       # Core drawing & coordinate logic
+        ├── socket-handler.js# Real-time event communication
+        ├── main.js         # App initialization & glue code
+        └── (others...)     # Specialist modules (toolbar, pages, etc.)
+
+--------------------------------------------------------------------------------
+3. HOW FILES ARE CONNECTED
+--------------------------------------------------------------------------------
+
+A. HTML Entry Point:
+   `index.html` loads all JavaScript files using <script> tags. The order is 
+   crucial because files depend on each other.
+
+B. The Global Window Pattern:
+   Most JS files wrap their logic in an object and attach it to the `window` 
+   object (e.g., `window.SocketHandler = ...`). This allows any script loaded 
+   after it to "see" and call its functions.
+
+C. Client-to-Server Connection:
+   `socket-handler.js` initializes a connection to the Node.js server using 
+   Socket.IO. When a user draws on the canvas:
+   1. `canvas.js` detects the mouse move.
+   2. It calls `SocketHandler.emitDrawMove()`.
+   3. The server (`server.js`) receives the event and sends it to everyone else in the room.
+   4. Other clients' `socket-handler.js` receives the event and calls `CanvasModule.draw()`.
+
+--------------------------------------------------------------------------------
+4. FILE-BY-FILE BREAKDOWN
+--------------------------------------------------------------------------------
+
+[BACKEND]
+- server.js: 
+  Manages connections, creates rooms, assigns user colors, and broadcasts 
+  drawing/editing data to the correct room members.
+
+[FRONTEND - JS]
+- notifications.js: 
+  Handles pop-up alerts and confirmation dialogs for the UI.
+
+- canvas.js: 
+  The primary engine for drawing. Handles mouse/touch events, brush settings, 
+  and drawing lines on the HTML5 <canvas>.
+
+- canvas-extended.js: 
+  Adds advanced drawing features like shapes (circles, squares), text input, 
+  and image rendering to the whiteboard.
+
+- socket-handler.js: 
+  The bridge. It sends your actions to the server and listens for actions 
+  from others to update your board.
+
+- page-manager.js: 
+  Manages multiple "pages" or boards within a single room, keeping them in sync.
+
+- professional-toolbar.js: 
+  Controls the sidebar/toolbar UI, tool selection, color picking, and user 
+  presence indicators.
+
+- ui-controller.js: 
+  Manages UI transitions, like switching from the "Join Room" screen to the 
+  "Whiteboard" screen.
+
+- main.js: 
+  The entry script. It waits for the page to load, initializes all other 
+  modules, and handles the logic for joining/leaving rooms.
+
+--------------------------------------------------------------------------------
+5. DATA FLOW EXAMPLE (Drawing a line)
+--------------------------------------------------------------------------------
+1. USER starts drawing -> canvas.js (mousedown)
+2. canvas.js -> socket-handler.js (emit draw-start)
+3. socket-handler.js -> server.js (via WebSocket)
+4. server.js -> All other users in room (broadcast)
+5. Other users' socket-handler.js -> canvas.js (remoteDraw)
+6. Other users' boards update instantly.
+================================================================================

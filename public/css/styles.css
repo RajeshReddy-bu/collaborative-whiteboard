@@ -95,10 +95,7 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg,
-      hsl(230, 25%, 12%) 0%,
-      hsl(270, 30%, 15%) 50%,
-      hsl(230, 25%, 12%) 100%);
+  background: #3E885B;
   z-index: 1000;
   animation: fadeIn 0.4s ease;
 }
@@ -114,15 +111,16 @@ input {
 }
 
 .join-container {
-  background: var(--surface);
+  background: #DFD8D8;
   backdrop-filter: blur(20px);
-  border: 1px solid var(--border-color);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: var(--radius-lg);
   padding: var(--spacing-xl);
   width: 90%;
   max-width: 480px;
   box-shadow: var(--shadow-lg);
   animation: slideUp 0.5s ease;
+  color: #1a1a1a;
 }
 
 @keyframes slideUp {
@@ -146,15 +144,12 @@ input {
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 700;
-  background: var(--primary-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #3E885B;
   margin-bottom: var(--spacing-sm);
 }
 
 .app-subtitle {
-  color: var(--text-secondary);
+  color: #4a4a4a;
   font-size: 1rem;
   font-weight: 400;
 }
@@ -168,32 +163,32 @@ input {
 .form-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-secondary);
+  color: #4a4a4a;
   margin-bottom: -0.5rem;
 }
 
 .room-input {
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--bg-darker);
-  border: 2px solid var(--border-color);
+  background: #ffffff;
+  border: 2px solid rgba(0, 0, 0, 0.1);
   border-radius: var(--radius-md);
-  color: var(--text-primary);
+  color: #1a1a1a;
   font-size: 1rem;
   transition: all var(--transition-base);
 }
 
 .room-input:focus {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 3px hsla(210, 80%, 60%, 0.15);
+  border-color: #3E885B;
+  box-shadow: 0 0 0 3px rgba(62, 136, 91, 0.15);
 }
 
 .room-input::placeholder {
-  color: var(--text-muted);
+  color: #888888;
 }
 
 .join-button {
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--primary-gradient);
+  background: #3E885B;
   color: white;
   font-size: 1rem;
   font-weight: 600;
@@ -208,7 +203,7 @@ input {
 
 .join-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 6px 20px rgba(62, 136, 91, 0.4);
 }
 
 .join-button:active {
@@ -218,14 +213,14 @@ input {
 .join-info {
   margin-top: var(--spacing-lg);
   padding: var(--spacing-md);
-  background: hsla(210, 80%, 60%, 0.1);
-  border-left: 3px solid var(--accent-blue);
+  background: rgba(62, 136, 91, 0.1);
+  border-left: 3px solid #3E885B;
   border-radius: var(--radius-sm);
 }
 
 .join-info p {
   font-size: 0.875rem;
-  color: var(--text-secondary);
+  color: #4a4a4a;
   line-height: 1.5;
 }
 
@@ -620,7 +615,7 @@ input {
   background: var(--border-color);
   border-radius: var(--radius-full);
   outline: none;
-  -webkit-appearance: none;
+  --webkit-appearance: none;
 }
 
 .brush-slider::-webkit-slider-thumb {
